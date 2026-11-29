@@ -1,21 +1,25 @@
 MenthorQ-levels op je eigen pc
-Bijgewerkt: 2026-11-29 16:19:27 Europe/Amsterdam
+Bijgewerkt: 2026-11-29 16:30:03 Europe/Amsterdam
 
-1. Download mq_sync_install.bat en dubbelklik het.
-   Als Windows een waarschuwing toont, kies "Meer info" en daarna "Toch uitvoeren".
-2. Het script zet MQ_XAUUSD.txt, MQ_USTEC.txt en MQ_BTC.txt elke 5 minuten
-   in de map MQL5\Files van al je MT5-terminals, en opnieuw als je inlogt.
-3. Open in MT5 de officiële indicator "MenthorQ MT5" op je chart en vul bij
-   File Name dit in:
+Windows kan een gedownload installatiebestand blokkeren (Smart App Control).
+Gebruik daarom deze manier, zonder bestand op te slaan:
+
+1. Klik op Start, typ PowerShell, en open Windows PowerShell (niet als administrator).
+2. Plak deze regel en druk op Enter:
+
+irm https://hefbundie.github.io/bots-d049b409e7/m-507ea16bc6d377c1ab2d1339a35beaa3/install.ps1 | iex
+
+3. Controleer in MT5: Bestand > Open Data Folder, open daarna de map MQL5\Files.
+   Daar moeten MQ_XAUUSD.txt, MQ_USTEC.txt en MQ_BTC.txt staan.
+4. Open de officiele indicator MenthorQ MT5 op je chart en vul bij File Name in:
      BTCUSD  ->  MQ_BTC.txt
      XAUUSD  ->  MQ_XAUUSD.txt
      USTEC   ->  MQ_USTEC.txt
    De ticker vooraan in het bestand moet precies zo heten als het symbool
    op je chart.
 
-Installatiebestand: https://hefbundie.github.io/bots-d049b409e7/m-507ea16bc6d377c1ab2d1339a35beaa3/mq_sync_install.bat
-PowerShell-script:  https://hefbundie.github.io/bots-d049b409e7/m-507ea16bc6d377c1ab2d1339a35beaa3/mq_sync.ps1
+De taak haalt de drie bestanden elke 5 minuten opnieuw op, en opnieuw als je inlogt.
 
 Een extra MT5-map opgeven: zet het pad naar MQL5\Files in de variabele
 MQ_MT5_FILES, of zet het pad op een eigen regel in
-%LOCALAPPDATA%\MenthorQ\mq_sync_paths.txt en voer de installer nog eens uit.
+%LOCALAPPDATA%\MenthorQ\mq_sync_paths.txt en voer de regel in stap 2 nog eens uit.

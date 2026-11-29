@@ -8,21 +8,27 @@
   <style>
     body { font-family: sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.45; color: #111; }
     a { color: #0645ad; }
-    code { background: #f3f3f3; padding: 0.1em 0.35em; }
-    .meta { color: #555; font-size: 0.9rem; }
+    code, pre { background: #f3f3f3; }
+    code { padding: 0.1em 0.35em; }
+    pre { padding: 0.8rem 1rem; overflow-x: auto; }
   </style>
 </head>
 <body>
   <h1>MenthorQ-levels</h1>
-  <p class="meta">Bijgewerkt: 2026-11-29 16:19:27 Europe/Amsterdam</p>
-  <p>Eén keer instellen op je eigen pc: download <a href="mq_sync_install.bat">mq_sync_install.bat</a> en dubbelklik het. Als Windows een waarschuwing toont, kies "Meer info" en daarna "Toch uitvoeren".</p>
-  <p>Daarna staan de bestanden elke 5 minuten in de map <code>MQL5\Files</code> van je MT5. In de officiële MenthorQ-indicator vul je bij File Name in:</p>
+  <p class="meta">Bijgewerkt: 2026-11-29 16:30:03 Europe/Amsterdam</p>
+  <p>Windows kan een gedownload installatiebestand blokkeren. Gebruik daarom deze manier:</p>
+  <ol>
+    <li>Klik op Start, typ PowerShell, en open Windows PowerShell (niet als administrator).</li>
+    <li>Plak deze regel en druk op Enter:</li>
+  </ol>
+  <pre>irm https://hefbundie.github.io/bots-d049b409e7/m-507ea16bc6d377c1ab2d1339a35beaa3/install.ps1 | iex</pre>
+  <p>Controleer in MT5: Bestand &gt; Open Data Folder, open daarna de map <code>MQL5\Files</code>. Daar moeten <code>MQ_XAUUSD.txt</code>, <code>MQ_USTEC.txt</code> en <code>MQ_BTC.txt</code> staan.</p>
+  <p>In de officiële MenthorQ-indicator vul je bij File Name in:</p>
   <ul>
     <li><code>BTCUSD</code>: <code>MQ_BTC.txt</code></li>
     <li><code>XAUUSD</code>: <code>MQ_XAUUSD.txt</code></li>
     <li><code>USTEC</code>: <code>MQ_USTEC.txt</code></li>
   </ul>
-  <p>De ticker vooraan in het bestand moet precies zo heten als het symbool op je chart.</p>
-  <p class="meta"><a href="mq_sync.ps1">PowerShell-script</a> · <a href="LEESMIJ.txt">Korte handleiding</a></p>
+  <p>De ticker vooraan in het bestand moet precies zo heten als het symbool op je chart. De bestanden worden daarna elke 5 minuten ververst.</p>
 </body>
 </html>
