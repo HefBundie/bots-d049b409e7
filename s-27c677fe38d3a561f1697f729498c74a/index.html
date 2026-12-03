@@ -4,37 +4,45 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta http-equiv="refresh" content="3">
   <title>Live trading</title>
-  <style>
-    body { margin: 0; background: #07090d; color: #8b95a8; font-family: system-ui, sans-serif; display: grid; min-height: 100vh; place-items: center; }
-    p { font-size: 0.95rem; }
-  </style>
-  <script>
-  (function () {
-    var repo = "HefBundie/bots-d049b409e7";
-    var parts = location.pathname.split("/").filter(Boolean);
-    var slug = parts[parts.length - 1] || "";
-    function go(d) { if (d && d.url) location.replace(d.url); }
-    function load(url) {
-      return fetch(url, { cache: "no-store" }).then(function (r) {
-        if (!r.ok) throw new Error("http");
-        return r.json();
-      });
-    }
-    load("https://api.github.com/repos/" + repo + "/commits/main?per_page=1")
-      .then(function (d) {
-        var sha = Array.isArray(d) ? d[0].sha : d.sha;
-        return load("https://raw.githubusercontent.com/" + repo + "/" + sha + "/" + slug + "/url.json?t=" + Date.now());
-      })
-      .then(go)
-      .catch(function () {
-        load("url.json?t=" + Date.now()).then(go).catch(function () {});
-      });
-  })();
-  </script>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <p>Even geduld, je wordt doorgestuurd…</p>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <h1>Live trading</h1>
+        <div class="sub">Alleen-lezen, realtime overzicht van je demo- en paper-bots</div>
+      </div>
+      <div class="livebox">
+        <span id="dot" class="dot"></span>
+        <span id="status">Verbinden…</span>
+        <span id="updated"></span>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Onderdelen">
+      <button type="button" role="tab" class="tab" data-tab="overzicht" aria-selected="true">Overzicht</button>
+      <button type="button" role="tab" class="tab" data-tab="mt5" aria-selected="false">MT5</button>
+      <button type="button" role="tab" class="tab" data-tab="copy" aria-selected="false">Copy-bots</button>
+      <button type="button" role="tab" class="tab" data-tab="trades" aria-selected="false">Trades</button>
+    </nav>
+
+    <div id="err" class="err"></div>
+    <div id="prices" class="prices"></div>
+
+    <section id="panel-overzicht" class="panel" role="tabpanel"></section>
+    <section id="panel-mt5" class="panel" role="tabpanel" hidden></section>
+    <section id="panel-copy" class="panel" role="tabpanel" hidden></section>
+    <section id="panel-trades" class="panel" role="tabpanel" hidden></section>
+
+    <footer>
+      Geheime link, niet delen. De pagina ververst zelf, zonder te herladen.
+      Koersen zijn indicatief (Yahoo, Binance, DexScreener) en kosten geen Helius-credits.
+      De zwevende PnL op goud gebruikt een publieke goudprijs, die kan iets afwijken van MT5.
+    </footer>
+  </div>
+  <script src="stable.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
