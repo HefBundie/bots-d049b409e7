@@ -281,7 +281,7 @@
       extra.push("Gerealiseerd <span class='" + clsPnl(ea.closed_pnl_usd) + "'>" + escapeHtml(ea.closed_pnl_display || fmtPnl(ea.closed_pnl_usd, "USD")) + "</span>");
       extra.push("Vandaag <span class='" + clsPnl(ea.pnl_today) + "'>" + escapeHtml(fmtPnl(ea.pnl_today, "USD")) + "</span>");
       extra.push("Zwevend <span class='" + clsPnl(ea.unrealized) + "'>" + escapeHtml(fmtPnl(ea.unrealized, "USD")) + "</span>");
-      extra.push("Trades <span>" + (ea.trades_total || 0) + (ea.winrate_pct != null ? " · wr " + fmtNum(ea.winrate_pct, 0) + "%" : "") + "</span>");
+      extra.push("Trades <span>" + (ea.trades_total || 0) + (ea.winrate_pct != null ? " · wr " + fmtNum(ea.winrate_pct, 0) + "%" : "") + (ea.profit_factor != null ? " · pf " + fmtNum(ea.profit_factor, 2) : "") + "</span>");
       extra.push("Open <span>" + (ea.open_positions || 0) + "</span>");
       if (ea.levels) extra.push("Levels <span>" + ea.levels.rows + " rijen</span>");
       if (ea.chart) extra.push("Chart <span>" + escapeHtml(ea.chart) + "</span>");
