@@ -324,6 +324,38 @@
       closedTable((mt5.closed_trades || []).slice().reverse(), "USD", "Gesloten trades");
   }
 
+  function renderPaperTrend(data) {
+    const pt = data.paper_trend || {};
+    const keys = ["btc", "gold"].filter((k) => pt[k]);
+    if (!keys.length || !$("panel-mt5")) return;
+    const cards = keys.map((k) => {
+      const b = pt[k];
+      if (b.error) return '<article class="ea"><div class="name">' + escapeHtml(b.label || k) + '</div><div class="meta">' + escapeHtml(b.error) + "</div></article>";
+      const eq = Number(b.equity), pnl = Number.isFinite(eq) ? eq - 10000 : null;
+      const dir = b.st_dir === 1 ? "omhoog (long-trend)" : b.st_dir === -1 ? "omlaag (geen long)" : "n.v.t.";
+      const fv = b.filter_value != null ? fmtNum(b.filter_value, k === "gold" ? 2 : 0) : "n.v.t.";
+      const pos = b.position ? "LONG @ " + fmtNum(b.position.entry, 2) + " (R " + fmtNum(b.position.R, 2) + ")" : "geen";
+      const rows = [
+        "Trend <span>" + dir + "</span>",
+        "Filter <span class='" + (b.filter_ok ? "pos" : "neg") + "'>" + escapeHtml(b.filter_name || "") + " " + fv + (b.filter_ok ? " (open)" : " (dicht)") + "</span>",
+        "Positie <span>" + escapeHtml(pos) + "</span>",
+        "Trades <span>" + (b.n_trades || 0) + " (" + (b.wins || 0) + " w / " + (b.losses || 0) + " v)</span>",
+        "Prijs <span>" + (b.price != null ? fmtNum(b.price, 2) : "n.v.t.") + "</span>",
+      ];
+      if (b.alerts && b.alerts.length) rows.push("Alert <span class='neg'>" + escapeHtml(b.alerts.join("; ")) + "</span>");
+      return '<article class="ea"><div class="ea-head"><div><div class="name">' + escapeHtml(b.label) + '</div><div class="meta">PAPER · 10.000 USD virtueel · 1% risico · geen echte orders</div></div>' +
+        statusBadge(b.running ? "actief (paper)" : "niet actief") + "</div>" +
+        '<div class="pnl-lg ' + clsPnl(pnl) + '">' + escapeHtml(fmtPnl(pnl, "USD")) + "</div>" +
+        '<div class="pnl-sub">equity ' + (Number.isFinite(eq) ? fmtNum(eq, 2) : "n.v.t.") + " USD</div>" +
+        sparkSvg(b.equity_points, 240, 48) +
+        '<div class="rows">' + rows.map((x) => "<div>" + x + "</div>").join("") + "</div></article>";
+    }).join("");
+    $("panel-mt5").insertAdjacentHTML("beforeend",
+      '<div class="section-head" style="margin-top:24px"><h2>Trend paper-bots</h2><span class="tag">PAPER · alleen lezen</span></div>' +
+      '<p class="note">Onderzoek: H4 Supertrend(10,3) met filter. Alleen long, kosten en swap zoals in de backtest. Start plat, dus de eerste trade komt pas na de volgende trendwissel.</p>' +
+      '<div class="eas">' + cards + "</div>");
+  }
+
   function renderTrades(data) {
     const all = (data.trades || []).filter((t) => {
       const g = String(t.group || "").toLowerCase();
@@ -371,6 +403,7 @@
     renderPrices(data.prices);
     renderOverview(data);
     renderMt5(data);
+    try { renderPaperTrend(data); } catch (e) {}
     renderBotPanel($("panel-copy"), botByKind(data, "copy"), "Copy-bots", "PAPER · SOL");
     renderTrades(data);
     $("updated").textContent = (data.generated_at || "").replace(" Europe/Amsterdam", " (Europe/Amsterdam)");
