@@ -326,15 +326,16 @@
 
   function renderPaperTrend(data) {
     const pt = data.paper_trend || {};
-    const keys = ["btc", "gold"].filter((k) => pt[k]);
+    const keys = ["btc", "gold", "btc_st_tqi", "btc_st_tqi_long"].filter((k) => pt[k]);
     if (!keys.length || !$("panel-mt5")) return;
     const cards = keys.map((k) => {
       const b = pt[k];
       if (b.error) return '<article class="ea"><div class="name">' + escapeHtml(b.label || k) + '</div><div class="meta">' + escapeHtml(b.error) + "</div></article>";
       const eq = Number(b.equity), pnl = Number.isFinite(eq) ? eq - 10000 : null;
-      const dir = b.st_dir === 1 ? "omhoog (long-trend)" : b.st_dir === -1 ? "omlaag (geen long)" : "n.v.t.";
-      const fv = b.filter_value != null ? fmtNum(b.filter_value, k === "gold" ? 2 : 0) : "n.v.t.";
-      const pos = b.position ? "LONG @ " + fmtNum(b.position.entry, 2) + " (R " + fmtNum(b.position.R, 2) + ")" : "geen";
+      const isTqi = String(k).indexOf("btc_st_tqi") === 0;
+      const dir = isTqi ? (b.st_dir === 1 ? "groen (long)" : b.st_dir === -1 ? "rood (short)" : "n.v.t.") : (b.st_dir === 1 ? "omhoog (long-trend)" : b.st_dir === -1 ? "omlaag (geen long)" : "n.v.t.");
+      const fv = b.filter_value != null ? fmtNum(b.filter_value, isTqi ? 3 : (k === "gold" ? 2 : 0)) : "n.v.t.";
+      const pos = b.position ? (b.position.dir === -1 ? "SHORT @ " : "LONG @ ") + fmtNum(b.position.entry, 2) + " (R " + fmtNum(b.position.R, 2) + ")" : "geen";
       const rows = [
         "Trend <span>" + dir + "</span>",
         "Filter <span class='" + (b.filter_ok ? "pos" : "neg") + "'>" + escapeHtml(b.filter_name || "") + " " + fv + (b.filter_ok ? " (open)" : " (dicht)") + "</span>",
@@ -352,7 +353,7 @@
     }).join("");
     $("panel-mt5").insertAdjacentHTML("beforeend",
       '<div class="section-head" style="margin-top:24px"><h2>Trend paper-bots</h2><span class="tag">PAPER · alleen lezen</span></div>' +
-      '<p class="note">Onderzoek: H4 Supertrend(10,3) met filter. Alleen long, kosten en swap zoals in de backtest. Start plat, dus de eerste trade komt pas na de volgende trendwissel.</p>' +
+      '<p class="note">Onderzoek: H4 Supertrend(10,3) met filter. BTC+CVD en goud zijn alleen long; BTC+TQI neemt long en short (alleen als TQI >= 0,5 op de signaalbar) en sluit bij de volgende trendwissel. Kosten en swap zoals in de backtest. Start plat, dus de eerste trade komt pas na de volgende trendwissel.</p>' +
       '<div class="eas">' + cards + "</div>");
   }
 
