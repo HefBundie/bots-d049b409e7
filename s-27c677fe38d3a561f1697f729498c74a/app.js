@@ -326,7 +326,7 @@
 
   function renderPaperTrend(data) {
     const pt = data.paper_trend || {};
-    const keys = ["btc", "gold", "btc_st_tqi", "btc_st_tqi_long"].filter((k) => pt[k]);
+    const keys = ["btc", "gold", "btc_st_tqi_long"].filter((k) => pt[k]);
     if (!keys.length || !$("panel-mt5")) return;
     const cards = keys.map((k) => {
       const b = pt[k];
@@ -353,7 +353,7 @@
     }).join("");
     $("panel-mt5").insertAdjacentHTML("beforeend",
       '<div class="section-head" style="margin-top:24px"><h2>Trend paper-bots</h2><span class="tag">PAPER · alleen lezen</span></div>' +
-      '<p class="note">Onderzoek: H4 Supertrend(10,3) met filter. BTC+CVD en goud zijn alleen long; BTC+TQI neemt long en short (alleen als TQI >= 0,5 op de signaalbar) en sluit bij de volgende trendwissel. Kosten en swap zoals in de backtest. Start plat, dus de eerste trade komt pas na de volgende trendwissel.</p>' +
+      '<p class="note">Onderzoek: H4 Supertrend(10,3) met filter. Alleen long. BTC+TQI stapt alleen in als TQI >= 0,5 op de signaalbar, en sluit bij de volgende trendwissel. Kosten en swap zoals in de backtest. Start plat, dus de eerste trade komt pas na de volgende trendwissel.</p>' +
       '<div class="eas">' + cards + "</div>");
   }
 
