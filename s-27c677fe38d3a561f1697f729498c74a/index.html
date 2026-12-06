@@ -4,45 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
   <title>Live trading</title>
-  <link rel="stylesheet" href="style.css">
+  <style>
+    body { margin: 0; background: #07090d; color: #8b95a8; font-family: system-ui, sans-serif; display: grid; min-height: 100vh; place-items: center; text-align: center; }
+    p { font-size: 0.95rem; max-width: 22rem; }
+  </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="top">
-      <div>
-        <h1>Live trading</h1>
-        <div class="sub">Alleen-lezen, realtime overzicht van je demo- en paper-bots</div>
-      </div>
-      <div class="livebox">
-        <span id="dot" class="dot"></span>
-        <span id="status">Verbinden…</span>
-        <span id="updated"></span>
-      </div>
-    </header>
-
-    <nav class="tabs" role="tablist" aria-label="Onderdelen">
-      <button type="button" role="tab" class="tab" data-tab="overzicht" aria-selected="true">Overzicht</button>
-      <button type="button" role="tab" class="tab" data-tab="mt5" aria-selected="false">MT5</button>
-      <button type="button" role="tab" class="tab" data-tab="copy" aria-selected="false">Copy-bots</button>
-      <button type="button" role="tab" class="tab" data-tab="trades" aria-selected="false">Trades</button>
-    </nav>
-
-    <div id="err" class="err"></div>
-    <div id="prices" class="prices"></div>
-
-    <section id="panel-overzicht" class="panel" role="tabpanel"></section>
-    <section id="panel-mt5" class="panel" role="tabpanel" hidden></section>
-    <section id="panel-copy" class="panel" role="tabpanel" hidden></section>
-    <section id="panel-trades" class="panel" role="tabpanel" hidden></section>
-
-    <footer>
-      Geheime link, niet delen. De pagina ververst zelf, zonder te herladen.
-      Koersen zijn indicatief (Yahoo, Binance, DexScreener) en kosten geen Helius-credits.
-      De zwevende PnL op goud gebruikt een publieke goudprijs, die kan iets afwijken van MT5.
-    </footer>
-  </div>
-  <script src="stable.js"></script>
-  <script src="app.js"></script>
+  <p id="m">Even geduld, je wordt doorgestuurd…</p>
+  <script>
+  (function () {
+    // The secret lives only in the part after # of YOUR link (never sent to GitHub).
+    var key = "live_site_k";
+    var k = (location.hash || "").replace(/^#/, "").replace(/^k=/, "").trim();
+    try { if (k) localStorage.setItem(key, k); else k = localStorage.getItem(key) || ""; } catch (e) {}
+    var m = document.getElementById("m");
+    if (!k) { m.textContent = "Open de privé-link met # erachter (die heeft de bot je gegeven)."; return; }
+    if (history.replaceState) history.replaceState(null, "", location.pathname);
+    function go() {
+      fetch("url.json?t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (d) {
+          if (!d || !d.url) throw 0;
+          location.replace(d.url.replace(/\/+$/, "") + "/" + encodeURIComponent(k) + "/");
+        })
+        .catch(function () { m.textContent = "Tunnel niet bereikbaar, opnieuw proberen…"; setTimeout(go, 5000); });
+    }
+    go();
+  })();
+  </script>
 </body>
 </html>
