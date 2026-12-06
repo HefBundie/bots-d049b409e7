@@ -7,31 +7,88 @@
   <meta name="referrer" content="no-referrer">
   <title>Live trading</title>
   <style>
-    body { margin: 0; background: #07090d; color: #8b95a8; font-family: system-ui, sans-serif; display: grid; min-height: 100vh; place-items: center; text-align: center; }
-    p { font-size: 0.95rem; max-width: 22rem; }
+    html, body { margin: 0; height: 100%; background: #07090d; color: #8b95a8; font-family: system-ui, sans-serif; }
+    body { display: grid; }
+    #m { place-self: center; font-size: 0.95rem; max-width: 22rem; text-align: center; padding: 1rem; }
+    #frame { border: 0; width: 100%; height: 100%; display: none; background: #07090d; }
+    body.on #m { display: none; }
+    body.on #frame { display: block; }
   </style>
 </head>
 <body>
-  <p id="m">Even geduld, je wordt doorgestuurd…</p>
+  <p id="m">Verbinding wordt hersteld, even geduld…</p>
+  <iframe id="frame" title="Live trading" referrerpolicy="no-referrer"></iframe>
   <script>
   (function () {
-    // The secret lives only in the part after # of YOUR link (never sent to GitHub).
-    var key = "live_site_k";
+    var STORAGE = "live_site_k";
+    var WAIT = "Verbinding wordt hersteld, even geduld…";
+    var NEED = "Open de privé-link met # erachter (die heeft de bot je gegeven).";
+    var REPO = "HefBundie/bots-d049b409e7";
     var k = (location.hash || "").replace(/^#/, "").replace(/^k=/, "").trim();
-    try { if (k) localStorage.setItem(key, k); else k = localStorage.getItem(key) || ""; } catch (e) {}
+    try { if (k) localStorage.setItem(STORAGE, k); else k = localStorage.getItem(STORAGE) || ""; } catch (e) {}
     var m = document.getElementById("m");
-    if (!k) { m.textContent = "Open de privé-link met # erachter (die heeft de bot je gegeven)."; return; }
-    if (history.replaceState) history.replaceState(null, "", location.pathname);
-    function go() {
-      fetch("url.json?t=" + Date.now(), { cache: "no-store" })
-        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-        .then(function (d) {
-          if (!d || !d.url) throw 0;
-          location.replace(d.url.replace(/\/+$/, "") + "/" + encodeURIComponent(k) + "/");
-        })
-        .catch(function () { m.textContent = "Tunnel niet bereikbaar, opnieuw proberen…"; setTimeout(go, 5000); });
+    var frame = document.getElementById("frame");
+    if (!k) { m.textContent = NEED; return; }
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+
+    var slug = location.pathname.split("/").filter(Boolean).pop() || "";
+    var currentHost = "";
+    var inFlight = false;
+
+    function hostOf(u) {
+      try { var x = new URL(u); return x.protocol + "//" + x.host; } catch (e) { return ""; }
     }
-    go();
+    function loadJson(url) {
+      return fetch(url, { cache: "no-store" }).then(function (r) {
+        if (!r.ok) throw new Error("http");
+        return r.json();
+      }).then(function (d) {
+        var h = d && d.url ? hostOf(d.url) : "";
+        if (!h) throw new Error("nourl");
+        return h;
+      });
+    }
+    function fetchHost() {
+      var t = Date.now();
+      return fetch("https://api.github.com/repos/" + REPO + "/commits/main?per_page=1", { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); })
+        .then(function (d) {
+          var sha = Array.isArray(d) ? d[0].sha : d.sha;
+          return loadJson("https://raw.githubusercontent.com/" + REPO + "/" + sha + "/" + slug + "/url.json?t=" + t);
+        })
+        .catch(function () { return loadJson("url.json?t=" + t); });
+    }
+    function probe(host) {
+      var ac = new AbortController();
+      var timer = setTimeout(function () { ac.abort(); }, 8000);
+      return fetch(host + "/?t=" + Date.now(), { mode: "no-cors", cache: "no-store", signal: ac.signal })
+        .then(function () { return true; })
+        .catch(function () { return false; })
+        .finally(function () { clearTimeout(timer); });
+    }
+    function show(host) {
+      var dest = host.replace(/\/+$/, "") + "/" + encodeURIComponent(k) + "/";
+      if (frame.getAttribute("src") !== dest) frame.setAttribute("src", dest);
+      document.body.classList.add("on");
+      currentHost = host;
+    }
+    function wait() {
+      document.body.classList.remove("on");
+      m.textContent = WAIT;
+    }
+    function tick() {
+      if (inFlight) return;
+      inFlight = true;
+      fetchHost()
+        .then(function (host) {
+          if (host === currentHost && document.body.classList.contains("on")) return;
+          return probe(host).then(function (ok) { if (ok) show(host); else wait(); });
+        })
+        .catch(function () { wait(); })
+        .finally(function () { inFlight = false; });
+    }
+    tick();
+    setInterval(tick, 4000);
   })();
   </script>
 </body>
