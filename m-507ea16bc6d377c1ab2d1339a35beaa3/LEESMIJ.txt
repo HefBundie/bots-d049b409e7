@@ -1,5 +1,5 @@
 MenthorQ-levels op je eigen pc
-Bijgewerkt: 2026-12-07 17:38:18 Europe/Amsterdam
+Bijgewerkt: 2026-12-07 19:39:35 Europe/Amsterdam
 
 Windows kan een gedownload installatiebestand blokkeren (Smart App Control).
 Gebruik daarom deze manier, zonder bestand op te slaan:

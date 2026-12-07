@@ -1,1 +1,1 @@
-BTCUSD: Call Resistance, 88342.85, Put Support, 47705.14, HVL, 61840.00, 1D Min, 43906.40, 1D Max, 48517.89, Call Resistance 0DTE, 50355.42, Put Support 0DTE, 45938.28, HVL 0DTE, 49472.00
+BTCUSD: Call Resistance, 88477.80, Put Support, 47778.01, HVL, 61934.46, 1D Min, 43973.47, 1D Max, 48592.01, Call Resistance 0DTE, 50432.34, Put Support 0DTE, 47778.01, HVL 0DTE, 49547.57
