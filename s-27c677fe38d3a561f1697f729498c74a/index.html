@@ -68,6 +68,9 @@
     }
     function show(host) {
       var dest = host.replace(/\/+$/, "") + "/" + encodeURIComponent(k) + "/";
+      // ngrok free shows a browser warning that cannot be passed inside an iframe:
+      // open the fixed ngrok host as the top-level page instead.
+      if (/\.ngrok-free\.(dev|app)$/i.test(host.replace(/^https?:\/\//, ""))) { location.replace(dest); return; }
       if (frame.getAttribute("src") !== dest) frame.setAttribute("src", dest);
       document.body.classList.add("on");
       currentHost = host;
