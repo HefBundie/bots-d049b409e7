@@ -16,6 +16,8 @@
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 `$base = '$BaseUrl'
 `$names = @('MQ_XAUUSD.txt','MQ_USTEC.txt','MQ_BTC.txt')
+`$gcNames = @('MQ_GC.txt')
+`$gcDir = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'KrisLevelBot'
 `$app = Join-Path `$env:LOCALAPPDATA 'MenthorQ'
 `$log = Join-Path `$app 'mq_sync.log'
 function Write-MqLog([string]`$m) {
@@ -63,6 +65,16 @@ foreach (`$d in `$uniq) {
   }
   Write-MqLog "Updated `$d"
 }
+# ATAS Level Bot: GC levels (futures prices) go to Documents\KrisLevelBot only
+if (-not (Test-Path `$gcDir)) { New-Item -ItemType Directory -Path `$gcDir -Force | Out-Null }
+foreach (`$n in `$gcNames) {
+  `$tmp = Join-Path `$gcDir (`$n + '.tmp')
+  `$out = Join-Path `$gcDir `$n
+  Invoke-WebRequest -Uri (`$base + '/' + `$n) -OutFile `$tmp -UseBasicParsing -TimeoutSec 60
+  if (-not (Test-Path -LiteralPath `$tmp) -or ((Get-Item -LiteralPath `$tmp).Length -lt 10)) { throw "Downloaded `$n is empty" }
+  Move-Item -LiteralPath `$tmp -Destination `$out -Force
+}
+Write-MqLog "Updated GC levels in `$gcDir"
 "@
 
   function Remove-MqTask([string]$name) {

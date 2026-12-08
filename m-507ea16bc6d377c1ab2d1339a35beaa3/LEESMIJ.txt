@@ -1,5 +1,5 @@
 MenthorQ-levels op je eigen pc
-Bijgewerkt: 2026-12-08 17:44:03 Europe/Amsterdam
+Bijgewerkt: 2026-12-08 19:19:04 Europe/Amsterdam
 
 Windows kan een gedownload installatiebestand blokkeren (Smart App Control).
 Gebruik daarom deze manier, zonder bestand op te slaan:
@@ -23,3 +23,5 @@ De taak haalt de drie bestanden elke 5 minuten opnieuw op, en opnieuw als je inl
 Een extra MT5-map opgeven: zet het pad naar MQL5\Files in de variabele
 MQ_MT5_FILES, of zet het pad op een eigen regel in
 %LOCALAPPDATA%\MenthorQ\mq_sync_paths.txt en voer de regel in stap 2 nog eens uit.
+
+Extra (8 dec 2026): de taak zet ook MQ_GC.txt (GC-futuresprijzen, voor de ATAS Level Bot) in Documenten\KrisLevelBot.
