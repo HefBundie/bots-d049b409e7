@@ -79,7 +79,8 @@ Write-MqLog "Updated GC levels in `$gcDir"
 
   function Remove-MqTask([string]$name) {
     try { Unregister-ScheduledTask -TaskName $name -Confirm:$false -ErrorAction SilentlyContinue } catch {}
-    & schtasks.exe /Delete /TN $name /F 2>$null | Out-Null
+    # PS 5.1 turns schtasks stderr (task does not exist yet) into a terminating error under 'Stop': that aborted every install before. Ignore it.
+    try { $ErrorActionPreference = 'Continue'; & schtasks.exe /Delete /TN $name /F 2>&1 | Out-Null } catch {}
   }
 
   function Register-MqTaskXml([string]$name, [string]$triggerXml, [string]$arg) {
