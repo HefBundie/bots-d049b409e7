@@ -1,2 +1,2 @@
 # MenthorQ GC1! levels (futures prices, no CFD offset), as_of 2026-12-09
-GC: Call Resistance, 3900.00, Put Support, 3500.00, HVL, 3745.00, 1D Min, 3722.44, 1D Max, 3844.76, Call Resistance 0DTE, 3825.00, Put Support 0DTE, 3780.00, HVL 0DTE, 3785.00, Swing Lower Band, 3646.85, Swing Risk Trigger, 3920.35
+GC: Call Resistance, 3900.00, Put Support, 3500.00, HVL, 3735.00, 1D Min, 3722.44, 1D Max, 3844.76, Call Resistance 0DTE, 3750.00, Put Support 0DTE, 3700.00, HVL 0DTE, 3745.00, Swing Lower Band, 3646.85, Swing Risk Trigger, 3920.35
