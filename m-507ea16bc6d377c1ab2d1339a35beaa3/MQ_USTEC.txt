@@ -1,5 +1,5 @@
-USTEC: Call Resistance, 28099.35, Put Support, 25699.35, HVL, 27389.35, 1D Min, 27572.46, 1D Max, 28223.24, Call Resistance 0DTE, 28099.35, Put Support 0DTE, 27789.35, HVL 0DTE, 27589.35
-NAS100: Call Resistance, 28099.35, Put Support, 25699.35, HVL, 27389.35, 1D Min, 27572.46, 1D Max, 28223.24, Call Resistance 0DTE, 28099.35, Put Support 0DTE, 27789.35, HVL 0DTE, 27589.35
-US100: Call Resistance, 28099.35, Put Support, 25699.35, HVL, 27389.35, 1D Min, 27572.46, 1D Max, 28223.24, Call Resistance 0DTE, 28099.35, Put Support 0DTE, 27789.35, HVL 0DTE, 27589.35
-NAS100.cash: Call Resistance, 28099.35, Put Support, 25699.35, HVL, 27389.35, 1D Min, 27572.46, 1D Max, 28223.24, Call Resistance 0DTE, 28099.35, Put Support 0DTE, 27789.35, HVL 0DTE, 27589.35
-US100.cash: Call Resistance, 28099.35, Put Support, 25699.35, HVL, 27389.35, 1D Min, 27572.46, 1D Max, 28223.24, Call Resistance 0DTE, 28099.35, Put Support 0DTE, 27789.35, HVL 0DTE, 27589.35
+USTEC: Call Resistance, 27968.30, Put Support, 25718.30, HVL, 27408.30, 1D Min, 27591.41, 1D Max, 28242.19, Call Resistance 0DTE, 27968.30, Put Support 0DTE, 27808.30, HVL 0DTE, 27608.30
+NAS100: Call Resistance, 27968.30, Put Support, 25718.30, HVL, 27408.30, 1D Min, 27591.41, 1D Max, 28242.19, Call Resistance 0DTE, 27968.30, Put Support 0DTE, 27808.30, HVL 0DTE, 27608.30
+US100: Call Resistance, 27968.30, Put Support, 25718.30, HVL, 27408.30, 1D Min, 27591.41, 1D Max, 28242.19, Call Resistance 0DTE, 27968.30, Put Support 0DTE, 27808.30, HVL 0DTE, 27608.30
+NAS100.cash: Call Resistance, 27968.30, Put Support, 25718.30, HVL, 27408.30, 1D Min, 27591.41, 1D Max, 28242.19, Call Resistance 0DTE, 27968.30, Put Support 0DTE, 27808.30, HVL 0DTE, 27608.30
+US100.cash: Call Resistance, 27968.30, Put Support, 25718.30, HVL, 27408.30, 1D Min, 27591.41, 1D Max, 28242.19, Call Resistance 0DTE, 27968.30, Put Support 0DTE, 27808.30, HVL 0DTE, 27608.30
