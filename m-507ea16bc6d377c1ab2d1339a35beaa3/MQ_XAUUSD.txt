@@ -1,1 +1,1 @@
-XAUUSD: Call Resistance, 3887.50, Put Support, 3587.50, HVL, 3647.50, 1D Min, 3586.19, 1D Max, 3691.81, Call Resistance 0DTE, 3677.50, Put Support 0DTE, 3587.50, HVL 0DTE, 3647.50
+XAUUSD: Call Resistance, 3888.76, Put Support, 3588.76, HVL, 3648.76, 1D Min, 3587.45, 1D Max, 3693.07, Call Resistance 0DTE, 3583.76, Put Support 0DTE, 3588.76, HVL 0DTE, 3648.76
